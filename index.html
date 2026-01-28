@@ -1,0 +1,136 @@
+<html>
+<head>
+<title>Valildation</title>
+<style>
+.error {
+color: red;
+font-size: 15px;
+}
+body 
+h2 {
+font-family: Georgia;
+text-align: center;
+color: black;
+}
+form {
+width: 500px;
+margin: 40px auto;
+background-color: white;
+padding: 20px;
+border: 5px solid black;
+}
+form label {
+display: block;
+margin-top: 12px;
+font-weight: bold;
+}
+#submit {
+padding-left: 10px;
+padding-right: 10px;
+}
+.type {
+width: 100%;
+padding: 10px 15px;
+}
+</style>
+</head>
+<body>
+<h2>Form</h2>
+<form onsubmit="return form();">
+Name:
+<input type="text" id="name" class="type" />
+<span id="nameerror" class="error"></span><br /><br />
+Email:
+<input type="text" id="email" class="type" />
+<span id="emailerror" class="error"></span><br /><br />
+Password:
+<input type="password" id="password" class="type" />
+<span id="passworderror" class="error"></span><br /><br />
+Confirm Password:
+<input type="password" id="cpassword" class="type" />
+<span id="cpassworderror" class="error"></span><br /><br />
+Phone Number:
+<input type="text" id="number" class="type" />
+<span id="phoneerror" class="error"></span><br /><br />
+Gender:<br />
+<input type="radio" name="gender" value="male" />Male<br />
+<input type="radio" name="gender" value="female" />Female<br />
+<input type="radio" name="gender" value="other" />Other<br />
+<span id="gendererror" class="error"></span><br /><br />
+Date Of Birth:
+<input type="date" id="birth" />
+<span id="birtherror" class="error"></span><br /><br />
+<input type="checkbox" id="terms" />I accept the terms and Condtions<br />
+<span id="termserror" class="error"></span><br /><br />
+<input type="submit" value="Submit" id="submit" />
+</form>
+<script>
+function form() {
+document.getElementById("nameerror").innerHTML = "";
+document.getElementById("emailerror").innerHTML = "";
+document.getElementById("passworderror").innerHTML = "";
+document.getElementById("phoneerror").innerHTML = "";
+document.getElementById("birtherror").innerHTML = "";
+document.getElementById("cpassworderror").innerHTML = "";
+document.getElementById("gendererror").innerHTML = "";
+document.getElementById("termserror").innerHTML = "";
+let valid = true;
+let name = document.getElementById("name").value;
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+let phone = document.getElementById("number").value;
+let birth = document.getElementById("birth").value;
+let nPattern = /^[A-Za-z]{3,}$/;
+if (!nPattern.test(name)) {
+document.getElementById("nameerror").innerHTML =
+"Name must contain atleast 3 alphabets";
+valid = false;
+}
+let epattern = /^[a-zA-Z0-9._]+@[a-zA-Z]+\.[a-zA-Z]{2,}$/;
+if (!epattern.test(email)) {
+document.getElementById("emailerror").innerHTML =
+"Invalid email format";
+valid = false;
+}
+let ppattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+if (!ppattern.test(password)) {
+document.getElementById("passworderror").innerHTML =
+"Password must be at 8 characters";
+valid = false;
+}
+let cpassword = document.getElementById("cpassword").value;
+if (password !== cpassword) {
+document.getElementById("cpassworderror").innerHtml =
+"Passwords do not match";
+valid = false;
+}
+let genderSelected = document.querySelector(
+'input[name="gender"]:checked',
+);
+if (!genderSelected) {
+document.getElementById("gendererror").innerHTML =
+"Please select a gender";
+valid = false;
+}
+let terms = document.getElementById("terms").checked;
+if (!terms) {
+document.getElementById("termserror").innerHTML =
+"Accept the terms and condtions";
+valid = false;
+}
+let phonePattern = /^\d{10}$/;
+if (!phonePattern.test(phone)) {
+document.getElementById("phoneerror").innerHTML =
+"Phone number must be exactly 10 digits";
+valid = false;
+}
+if (birth === "") {
+document.getElementById("birtherror").innerHTML =
+"Please select date of birth";
+valid = false;
+}
+return valid;
+}
+</script>
+</body>
+</html>
